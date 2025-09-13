@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>MRU.AI Campus App</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body {font-family: Arial, sans-serif; background: #f2f2f2; margin: 0;}
+        .container {max-width: 600px; margin: 40px auto; background: #fff; padding: 24px; border-radius: 12px; box-shadow: 0 2px 8px #ddd;}
+        h1, h2 {text-align: center;}
+        .hidden {display: none;}
+        .profile-photo {width: 80px; height: 80px; border-radius: 50%; object-fit: cover;}
+        nav {margin: 24px 0; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;}
+        nav button {padding: 8px 14px; border-radius: 6px; border: none; background: #0077cc; color: #fff; cursor: pointer;}
+        nav button.active {background: #005fa3;}
+        .chatbot-box {background: #f8f9fa; border-radius: 8px; padding: 16px; margin-top: 24px;}
+        .chat-history {height: 160px; overflow-y: auto; background: #eee; padding: 8px; border-radius: 6px;}
+        .chat-message {margin: 8px 0;}
+        .user {color: #0077cc;}
+        .bot {color: #444;}
+        .input-row {display: flex; gap: 6px; margin-top: 8px;}
+        input[type="text"], input[type="email"], input[type="number"], select {width: 100%; padding: 8px; margin: 6px 0;}
+        label {display: block; margin: 6px 0 2px;}
+        button[type="submit"], .google-btn {background: #28a745; color: #fff; border: none; padding: 10px 22px; border-radius: 6px; cursor: pointer;}
+        .google-btn {background: #db4437;}
+        .profile-photo-upload {margin-top: 6px;}
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>MRU.AI Campus App</h1>
+    <div id="login" class="">
+        <h2>Login</h2>
+        <form id="loginForm">
+            <label>Email</label>
+            <input type="email" required id="loginEmail">
+            <label>Password</label>
+            <input type="password" required id="loginPassword">
+            <button type="submit">Login</button>
+        </form>
+        <button class="google-btn" onclick="googleLogin()">Continue with Google</button>
+        <p>Don't have an account? <a href="#" onclick="showRegistration()">Register</a></p>
+    </div>
+
+    <div id="registration" class="hidden">
+        <h2>Registration</h2>
+        <form id="registerForm">
+            <label>Photo</label>
+            <input type="file" accept="image/*" id="regPhoto" class="profile-photo-upload">
+            <label>Name</label>
+            <input type="text" required id="regName">
+            <label>Email</label>
+            <input type="email" required id="regEmail">
+            <label>Password</label>
+            <input type="password" required id="regPassword">
+            <label>Gender</label>
+            <select id="regGender">
+                <option>Male</option><option>Female</option><option>Other</option>
+            </select>
+            <label>Age</label>
+            <input type="number" required id="regAge">
+            <label>Hobbies</label>
+            <input type="text" id="regHobbies" placeholder="E.g. Coding, Cricket">
+            <label>Goals</label>
+            <input type="text" id="regGoals" placeholder="E.g. Become an AI Engineer">
+            <label>Campus Name</label>
+            <input type="text" id="regCampus" value="MRU">
+            <label>Branch</label>
+            <input type="text" id="regBranch">
+            <label>Section</label>
+            <input type="text" id="regSection">
+            <label>Roll Number</label>
+            <input type="text" id="regRoll">
+            <button type="submit">Register</button>
+        </form>
+        <p>Already have an account? <a href="#" onclick="showLogin()">Login</a></p>
+    </div>
+
+    <div id="mainApp" class="hidden">
+        <nav>
+            <button onclick="showSection('profile')" id="btnProfile" class="active">Profile</button>
+            <button onclick="showSection('campus')">Campus Info</button>
+            <button onclick="showSection('library')">Library</button>
+            <button onclick="showSection('holidays')">Holidays</button>
+            <button onclick="showSection('canteen')">Canteen</button>
+            <button onclick="showSection('gym')">Gym</button>
+            <button onclick="showSection('mentalhealth')">Mental Health</button>
+            <button onclick="showSection('events')">Events</button>
+        </nav>
+
+        <div id="profile" class="">
+            <h2>Profile</h2>
+            <img id="profilePhoto" class="profile-photo" src="https://via.placeholder.com/80" alt="Profile Photo">
+            <p><b>Name:</b> <span id="profileName"></span></p>
+            <p><b>Email:</b> <span id="profileEmail"></span></p>
+            <p><b>Gender:</b> <span id="profileGender"></span></p>
+            <p><b>Age:</b> <span id="profileAge"></span></p>
+            <p><b>Hobbies:</b> <span id="profileHobbies"></span></p>
+            <p><b>Goals:</b> <span id="profileGoals"></span></p>
+            <p><b>Campus:</b> <span id="profileCampus"></span></p>
+            <p><b>Branch:</b> <span id="profileBranch"></span></p>
+            <p><b>Section:</b> <span id="profileSection"></span></p>
+            <p><b>Roll Number:</b> <span id="profileRoll"></span></p>
+        </div>
+
+        <div id="campus" class="hidden">
+            <h2>Campus Info</h2>
+            <ul>
+                <li><b>Ground:</b> Large cricket, football and athletic grounds available for students.</li>
+                <li><b>Auditorium:</b> Events and seminars are organized regularly.</li>
+                <li><b>Hostel:</b> Boys & Girls hostel with mess facilities.</li>
+                <li><b>Cafeteria:</b> Spacious canteen with variety of food.</li>
+                <li><b>Labs:</b> Well-equipped computer, physics, and chemistry labs.</li>
+            </ul>
+        </div>
+
+        <div id="library" class="hidden">
+            <h2>Library</h2>
+            <ul>
+                <li><b>Coding:</b> Books on Python, Java, AI, Machine Learning, and Web Development.</li>
+                <li><b>History:</b> Indian and World History resources and journals.</li>
+                <li><b>Science:</b> Physics, Chemistry, Biology, and Environmental Science.</li>
+                <li><b>Reference:</b> Encyclopedias, dictionaries, and competitive exam guides.</li>
+            </ul>
+        </div>
+
+        <div id="holidays" class="hidden">
+            <h2>Holidays & Festivals</h2>
+            <ul>
+                <li><b>Diwali:</b> 29th October</li>
+                <li><b>Christmas:</b> 25th December</li>
+                <li><b>Holi:</b> 17th March</li>
+                <li><b>Independence Day:</b> 15th August</li>
+                <li><b>Summer Break:</b> May - June</li>
+                <li><b>Winter Break:</b> December - January</li>
+            </ul>
+        </div>
+
+        <div id="canteen" class="hidden">
+            <h2>Canteen Foods</h2>
+            <ul>
+                <li>Puffs</li>
+                <li>Cool Drinks</li>
+                <li>Burger</li>
+                <li>French Fries</li>
+                <li>Samosa</li>
+                <li>Sandwiches</li>
+                <li>Coffee & Tea</li>
+            </ul>
+        </div>
+
+        <div id="gym" class="hidden">
+            <h2>Gym</h2>
+            <ul>
+                <li>Dumbbells</li>
+                <li>Treadmills</li>
+                <li>Bench Press</li>
+                <li>Yoga Mats</li>
+                <li>Cross Trainers</li>
+                <li>Personal Trainer available</li>
+            </ul>
+        </div>
+
+        <div id="mentalhealth" class="hidden">
+            <h2>Mental Health</h2>
+            <ul>
+                <li>Running Track</li>
+                <li>Yoga Classes</li>
+                <li>Meditation Room</li>
+                <li>Counseling Services</li>
+                <li>Stress Management Workshops</li>
+            </ul>
+        </div>
+
+        <div id="events" class="hidden">
+            <h2>Events</h2>
+            <ul>
+                <li>Freshers Party</li>
+                <li>Tech Fests</li>
+                <li>Cultural Fests</li>
+                <li>Sports Day</li>
+                <li>Workshops & Seminars</li>
+            </ul>
+        </div>
+
+        <div class="chatbot-box" id="chatbot">
+            <h2>MRU.AI Chatbot</h2>
+            <div class="chat-history" id="chatHistory"></div>
+            <div class="input-row">
+                <input type="text" id="chatInput" placeholder="Type your message...">
+                <button onclick="sendChat()">Send</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Helper for showing/hiding app sections
+    function showSection(section) {
+        document.querySelectorAll("#mainApp > div:not(.chatbot-box)").forEach(div => div.classList.add('hidden'));
+        document.getElementById(section).classList.remove('hidden');
+        document.querySelectorAll("nav button").forEach(btn => btn.classList.remove('active'));
+        document.getElementById('btn' + section.charAt(0).toUpperCase() + section.slice(1)).classList.add('active');
+    }
+    // Show registration page
+    function showRegistration() {
+        document.getElementById('login').classList.add('hidden');
+        document.getElementById('registration').classList.remove('hidden');
+    }
+    // Show login page
+    function showLogin() {
+        document.getElementById('registration').classList.add('hidden');
+        document.getElementById('login').classList.remove('hidden');
+    }
+    // Google login mock
+    function googleLogin() {
+        alert("Google login is mocked. You are logged in!");
+        loadProfile({
+            photo: "https://randomuser.me/api/portraits/men/11.jpg",
+            name: "Google User",
+            email: "googleuser@mru.ai",
+            gender: "Other",
+            age: "20",
+            hobbies: "Coding, Reading",
+            goals: "Graduate",
+            campus: "MRU",
+            branch: "CSE",
+            section: "A",
+            roll: "12345"
+        });
+        document.getElementById('login').classList.add('hidden');
+        document.getElementById('mainApp').classList.remove('hidden');
+        showSection('profile');
+    }
+    // Login form
+    document.getElementById('loginForm').onsubmit = function(e) {
+        e.preventDefault();
+        // For demo, accept any credentials
+        loadProfile(JSON.parse(localStorage.getItem('userProfile')) || {
+            photo: "https://via.placeholder.com/80",
+            name: "Demo User",
+            email: document.getElementById('loginEmail').value,
+            gender: "Other",
+            age: "18",
+            hobbies: "",
+            goals: "",
+            campus: "MRU",
+            branch: "",
+            section: "",
+            roll: ""
+        });
+        document.getElementById('login').classList.add('hidden');
+        document.getElementById('mainApp').classList.remove('hidden');
+        showSection('profile');
+    }
+    // Registration form
+    document.getElementById('registerForm').onsubmit = function(e) {
+        e.preventDefault();
+        let photoInput = document.getElementById('regPhoto');
+        let reader = new FileReader();
+        reader.onload = function() {
+            let profile = {
+                photo: reader.result || "https://via.placeholder.com/80",
+                name: document.getElementById('regName').value,
+                email: document.getElementById('regEmail').value,
+                gender: document.getElementById('regGender').value,
+                age: document.getElementById('regAge').value,
+                hobbies: document.getElementById('regHobbies').value,
+                goals: document.getElementById('regGoals').value,
+                campus: document.getElementById('regCampus').value,
+                branch: document.getElementById('regBranch').value,
+                section: document.getElementById('regSection').value,
+                roll: document.getElementById('regRoll').value
+            };
+            localStorage.setItem('userProfile', JSON.stringify(profile));
+            loadProfile(profile);
+            document.getElementById('registration').classList.add('hidden');
+            document.getElementById('mainApp').classList.remove('hidden');
+            showSection('profile');
+        };
+        if (photoInput.files[0]) reader.readAsDataURL(photoInput.files[0]);
+        else reader.onload();
+    };
+    // Load profile info into page
+    function loadProfile(profile) {
+        document.getElementById('profilePhoto').src = profile.photo;
+        document.getElementById('profileName').innerText = profile.name;
+        document.getElementById('profileEmail').innerText = profile.email;
+        document.getElementById('profileGender').innerText = profile.gender;
+        document.getElementById('profileAge').innerText = profile.age;
+        document.getElementById('profileHobbies').innerText = profile.hobbies;
+        document.getElementById('profileGoals').innerText = profile.goals;
+        document.getElementById('profileCampus').innerText = profile.campus;
+        document.getElementById('profileBranch').innerText = profile.branch;
+        document.getElementById('profileSection').innerText = profile.section;
+        document.getElementById('profileRoll').innerText = profile.roll;
+    }
+    // Chatbot logic
+    const botReplies = {
+        "hi": "Hii!",
+        "hello": "Hello! How can I help you?",
+        "how are you": "I am fine. How can I assist you?",
+        "what is your name": "My name is MRU.AI Bot.",
+        "bye": "Goodbye! Have a great day.",
+        "thanks": "You're welcome!",
+        "thank you": "You're welcome!",
+        "who are you": "I am your campus assistant chatbot."
+    };
+    function sendChat() {
+        const chatInput = document.getElementById('chatInput');
+        const chatHistory = document.getElementById('chatHistory');
+        let userMsg = chatInput.value.trim();
+        if (!userMsg) return;
+        appendChat("user", userMsg);
+        let reply = "Sorry, I don't understand. Can you please rephrase?";
+        const key = userMsg.toLowerCase().replace(/[^\w\s]/gi, '');
+        for (let k in botReplies) {
+            if (key.includes(k)) { reply = botReplies[k]; break; }
+        }
+        setTimeout(() => appendChat('bot', reply), 400);
+        chatInput.value = '';
+    }
+    function appendChat(sender, msg) {
+        const chatHistory = document.getElementById('chatHistory');
+        let div = document.createElement('div');
+        div.className = "chat-message " + sender;
+        div.innerHTML = `<b>${sender === 'user' ? 'You' : 'Bot'}:</b> ${msg}`;
+        chatHistory.appendChild(div);
+        chatHistory.scrollTop = chatHistory.scrollHeight;
+    }
+    document.getElementById('chatInput').addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') sendChat();
+    });
+
+    // Load last profile if exists
+    window.onload = function() {
+        const savedProfile = localStorage.getItem('userProfile');
+        if (savedProfile) {
+            loadProfile(JSON.parse(savedProfile));
+            document.getElementById('login').classList.add('hidden');
+            document.getElementById('mainApp').classList.remove('hidden');
+            showSection('profile');
+        }
+    }
+</script>
+</body>
+</html>
